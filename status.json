@@ -1,0 +1,58 @@
+{
+  "checked_at": "2026-12-21 15:42 UTC",
+  "checks": [
+    {
+      "source": "ptt",
+      "status": "blocked",
+      "ok": false,
+      "count": 0,
+      "note": "bot check page (HTTP 200); voxpop does not solve or bypass these"
+    },
+    {
+      "source": "hn",
+      "status": "ok",
+      "ok": true,
+      "count": 3
+    },
+    {
+      "source": "bluesky",
+      "status": "needs_credentials",
+      "ok": false,
+      "count": 0,
+      "note": "HTTP 403: access refused. Bluesky refused anonymous access; set BLUESKY_HANDLE and BLUESKY_APP_PASSWORD (an app password, not your main password)"
+    },
+    {
+      "source": "mastodon",
+      "status": "ok",
+      "ok": true,
+      "count": 3
+    },
+    {
+      "source": "youtube",
+      "status": "needs_credentials",
+      "ok": false,
+      "note": "needs YOUTUBE_API_KEY"
+    },
+    {
+      "source": "threads",
+      "status": "needs_credentials",
+      "ok": false,
+      "note": "needs THREADS_ACCESS_TOKEN"
+    },
+    {
+      "source": "dcard",
+      "status": "blocked",
+      "ok": false,
+      "count": 0,
+      "note": "bot check page (HTTP 403); voxpop does not solve or bypass these"
+    },
+    {
+      "source": "hn",
+      "check": "thread",
+      "status": "partial",
+      "ok": true,
+      "count": 20,
+      "note": "stopped at max_comments=20"
+    }
+  ]
+}
