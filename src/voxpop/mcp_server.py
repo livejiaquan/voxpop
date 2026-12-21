@@ -1,0 +1,70 @@
+"""MCP server. Tools return JSON with a `status` on every result; treat anything other than
+ok / partial / empty as 'we could not see', never as 'nobody said anything'."""
+from __future__ import annotations
+
+from . import core
+
+try:  # mcp >= 2
+    from mcp.server.mcpserver import MCPServer as _Server
+except ImportError:  # mcp 1.x
+    from mcp.server.fastmcp import FastMCP as _Server
+
+INSTRUCTIONS = (
+    "voxpop reads public posts and comments from PTT, Hacker News, Bluesky, Mastodon, YouTube, Threads and Dcard "
+    "without logging in. Every result has a status. 'blocked', 'login_required', 'rate_limited', "
+    "'needs_credentials' and 'error' mean voxpop could not see the content: say so, do not conclude that "
+    "nobody is talking about it. Cite the url of each post you quote."
+)
+
+mcp = _Server("voxpop", instructions=INSTRUCTIONS)
+
+
+@mcp.tool()
+def voxpop_sources() -> list[dict]:
+    """List the platforms voxpop can read, what each can do, and which need an API key."""
+    return core.sources()
+
+
+@mcp.tool()
+def voxpop_search(source: str, query: str, limit: int = 10, sort: str = "top", board: str | None = None) -> dict:
+    """Search one platform for public posts.
+
+    source: ptt | hn | bluesky | mastodon | youtube | threads | dcard
+    sort: top | recent. board: required for ptt (e.g. 'Gossiping', 'Soft_Job', 'Stock').
+    Mastodon without a token searches #hashtags only.
+    """
+    return core.search(source, query, limit=limit, sort=sort, board=board).to_dict(max_text=800)
+
+
+@mcp.tool()
+def voxpop_thread(url: str, max_comments: int = 200, source: str | None = None) -> dict:
+    """Read one post and its comments as a reply tree, from a link (or an id from voxpop_search)."""
+    return core.thread(url, source=source, max_comments=max_comments).to_dict()
+
+
+@mcp.tool()
+def voxpop_feed(source: str, target: str = "", limit: int = 20) -> dict:
+    """Latest posts from a place: ptt board ('Gossiping'), hn feed ('front'|'new'|'ask'|'show'),
+    mastodon '#tag' or '@user@instance', bluesky handle, dcard forum ('talk')."""
+    return core.feed(source, target, limit=limit).to_dict(max_text=500)
+
+
+@mcp.tool()
+def voxpop_digest(query: str, sources: list[str] | None = None, per_source: int = 5,
+                  ptt_board: str | None = None) -> dict:
+    """Search several platforms at once and get one summary of who could be read and what was found."""
+    return core.digest(query, sources, per_source=per_source, ptt_board=ptt_board)
+
+
+@mcp.tool()
+def voxpop_doctor() -> list[dict]:
+    """Check which platforms work right now from this machine (one small request each)."""
+    return core.doctor()
+
+
+def main():
+    mcp.run()
+
+
+if __name__ == "__main__":
+    main()
