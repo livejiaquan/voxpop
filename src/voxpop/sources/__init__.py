@@ -5,12 +5,14 @@ from .base import Source
 from .bluesky import Bluesky
 from .dcard import Dcard
 from .hn import HackerNews
+from .lemmy import Lemmy
 from .mastodon import Mastodon
 from .ptt import PTT
 from .threads import Threads
+from .v2ex import V2EX
 from .youtube import YouTube
 
-ALL: tuple[type[Source], ...] = (PTT, HackerNews, Bluesky, Mastodon, YouTube, Threads, Dcard)
+ALL: tuple[type[Source], ...] = (PTT, HackerNews, Lemmy, V2EX, Mastodon, Bluesky, YouTube, Threads, Dcard)
 
 
 def registry(fetcher: Fetcher | None = None) -> dict[str, Source]:

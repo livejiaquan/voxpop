@@ -106,6 +106,8 @@ def doctor() -> list[dict]:
         "ptt": lambda s: s.feed("Soft_Job", limit=3),
         "bluesky": lambda s: s.search("news", limit=3),
         "mastodon": lambda s: s.search("#news", limit=3),
+        "lemmy": lambda s: s.search("python", limit=3),
+        "v2ex": lambda s: s.feed("hot", limit=3),
         "youtube": lambda s: s.search("news", limit=1),
         "threads": lambda s: s.search("news", limit=3),
         "dcard": lambda s: s.feed("talk", limit=3),
