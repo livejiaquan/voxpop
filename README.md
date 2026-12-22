@@ -3,11 +3,34 @@
 [![tests](https://github.com/livejiaquan/voxpop/actions/workflows/ci.yml/badge.svg)](https://github.com/livejiaquan/voxpop/actions/workflows/ci.yml)
 [![live check](https://github.com/livejiaquan/voxpop/actions/workflows/live.yml/badge.svg)](STATUS.md)
 
-**Let your AI agent read what people are saying — without logging in, without getting banned, and without lying to you when it can't see.**
+**Let your AI agent read what people are saying, without logging in, without getting banned, and without lying to you when it can't see.**
 
 voxpop is an MCP server and CLI that gives Claude Code, Codex, Cursor or any MCP client read access to public conversations: posts **and their full comment threads**, as one reply tree, in the same shape for every platform.
 
-> Status: early (v0.1). Which sources work *today* is checked every day from GitHub Actions: see [STATUS.md](STATUS.md).
+**Works today with zero setup:** Hacker News · Lemmy · PTT 批踢踢 · V2EX · Mastodon. With your own official key: YouTube · Threads · Bluesky search.
+
+```console
+$ voxpop doctor --md
+ok  ptt · ok · 3 items
+ok  hn · ok · 3 items
+ok  lemmy · ok · 3 items
+ok  v2ex · ok · 3 items
+ok  mastodon · ok · 3 items
+--  bluesky · needs_credentials · Bluesky refused anonymous access; set BLUESKY_HANDLE and BLUESKY_APP_PASSWORD
+--  youtube · needs_credentials · needs YOUTUBE_API_KEY
+--  threads · needs_credentials · needs THREADS_ACCESS_TOKEN
+--  dcard · blocked · bot check page (HTTP 403); voxpop does not solve or bypass these
+```
+
+That list isn't a promise: GitHub Actions runs it against the real sites every day and commits the result to [STATUS.md](STATUS.md).
+
+```bash
+claude mcp add voxpop -- uvx --from git+https://github.com/livejiaquan/voxpop voxpop-mcp
+```
+
+Then ask: *"What are people on HN, Lemmy and V2EX saying about Bun 2? Read the top threads and give me the strongest objections with links."*
+
+> 中文：voxpop 讓 AI agent 讀 PTT、V2EX、HN、Lemmy 等公開討論串（含整串推文／留言），不用登入、不碰你的帳號，讀不到時會老實說是「被擋」還是「真的沒人講」。
 
 ## Why another one?
 
@@ -32,6 +55,8 @@ Statuses: `ok` · `partial` · `empty` · `not_found` · `needs_credentials` · 
 | --- | --- | --- | --- | --- |
 | PTT 批踢踢 | ✅ (per board) | ✅ 推/噓/→ | ✅ board | nothing |
 | Hacker News | ✅ | ✅ full tree | ✅ front/new/ask/show | nothing |
+| Lemmy | ✅ | ✅ full tree | ✅ community / all | nothing (any instance via `LEMMY_INSTANCE`) |
+| V2EX | ✅ via sov2ex index | ✅ all reply floors | ✅ hot/latest/node | nothing |
 | Bluesky | 🔑 | ✅ full tree | ✅ handle | search: a Bluesky app password (anonymous search is refused); threads and feeds: nothing |
 | Mastodon | ✅ #hashtags | ✅ full tree | ✅ #tag / @user | nothing (token for full-text search) |
 | YouTube | ✅ | ✅ comments + replies | | your free `YOUTUBE_API_KEY` |
@@ -52,7 +77,7 @@ command = "uvx"
 args = ["--from", "git+https://github.com/livejiaquan/voxpop", "voxpop-mcp"]
 ```
 
-Optional keys go in the environment: `YOUTUBE_API_KEY`, `THREADS_ACCESS_TOKEN`, `BLUESKY_HANDLE` + `BLUESKY_APP_PASSWORD`, `MASTODON_INSTANCE`, `MASTODON_ACCESS_TOKEN`.
+Optional settings go in the environment: `LEMMY_INSTANCE`, `YOUTUBE_API_KEY`, `THREADS_ACCESS_TOKEN`, `BLUESKY_HANDLE` + `BLUESKY_APP_PASSWORD`, `MASTODON_INSTANCE`, `MASTODON_ACCESS_TOKEN`.
 
 ## Use
 
@@ -60,7 +85,8 @@ Ask your agent things like:
 
 - "What are PTT Soft_Job people saying about 面試 this week? Read the top 3 threads."
 - "Summarise the Hacker News discussion on this link and the strongest objections."
-- "Compare how HN and Mastodon #mcp reacted to the new MCP spec."
+- "Compare how HN, Lemmy and Mastodon #mcp reacted to the new MCP spec."
+- "V2EX 上大家怎麼看 Cursor 漲價？讀最熱的兩串，整理正反意見。"
 
 Search results carry an `id`; pass `"<source>:<id>"` (e.g. `ptt:Soft_Job/M.1766300000.A.1B2`) to `voxpop_thread` to open the full thread. Long threads keep the comments closest to the post first.
 
