@@ -1,12 +1,11 @@
 {
-  "checked_at": "2026-12-22 02:49 UTC",
+  "checked_at": "2026-12-22 02:51 UTC",
   "checks": [
     {
       "source": "ptt",
-      "status": "blocked",
-      "ok": false,
-      "count": 0,
-      "note": "bot check page (HTTP 200, matched 'challenge-platform'); voxpop does not solve or bypass these"
+      "status": "ok",
+      "ok": true,
+      "count": 3
     },
     {
       "source": "hn",
@@ -44,7 +43,7 @@
       "status": "blocked",
       "ok": false,
       "count": 0,
-      "note": "bot check page (HTTP 403, matched 'challenge-platform'); voxpop does not solve or bypass these"
+      "note": "bot check page (HTTP 403, matched 'attention required! | cloudflare'); voxpop does not solve or bypass these"
     },
     {
       "source": "hn",
@@ -53,6 +52,14 @@
       "ok": true,
       "count": 20,
       "note": "stopped at max_comments=20"
+    },
+    {
+      "source": "ptt",
+      "check": "thread",
+      "status": "partial",
+      "ok": true,
+      "count": 20,
+      "note": "34 comments; returned first 20"
     }
   ],
   "diagnostics": {
@@ -73,7 +80,7 @@
       "cf_ray": true,
       "cf_mitigated": null,
       "title": "Attention Required! | Cloudflare",
-      "length": 5208,
+      "length": 5207,
       "has_r_ent": false
     }
   }
