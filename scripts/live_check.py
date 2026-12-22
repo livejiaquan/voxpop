@@ -21,8 +21,22 @@ def main():
             checks.append({"source": src, "check": "thread", "status": t.status.value, "ok": t.status.usable,
                            "count": t.items[0].count() - 1 if t.items else 0,
                            **({"note": t.note} if t.note else {})})
+    # raw diagnostics for sources that came back blocked: status, server, page title (no post content)
+    import re
+    from voxpop.http import default_fetcher
+    diag = {}
+    for name, url in (("ptt", "https://www.ptt.cc/bbs/Soft_Job/index.html"), ("dcard", "https://www.dcard.tw/f/talk")):
+        try:
+            r = default_fetcher().get(url, headers={"Cookie": "over18=1"} if name == "ptt" else None)
+            title = re.search(r"<title[^>]*>(.*?)</title>", r.text, re.S | re.I)
+            diag[name] = {"http": r.status_code, "final_url": r.url, "server": r.headers.get("server"),
+                          "cf_ray": bool(r.headers.get("cf-ray")), "cf_mitigated": r.headers.get("cf-mitigated"),
+                          "title": title.group(1).strip()[:120] if title else None, "length": len(r.text),
+                          "has_r_ent": "r-ent" in r.text}
+        except Exception as e:  # noqa: BLE001
+            diag[name] = {"error": f"{type(e).__name__}: {e}"}
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    (ROOT / "status.json").write_text(json.dumps({"checked_at": now, "checks": checks}, ensure_ascii=False, indent=2) + "\n")
+    (ROOT / "status.json").write_text(json.dumps({"checked_at": now, "checks": checks, "diagnostics": diag}, ensure_ascii=False, indent=2) + "\n")
     rows = ["| Source | Check | Result | Note |", "| --- | --- | --- | --- |"]
     for c in checks:
         mark = "✅" if c.get("ok") else ("🔑" if c["status"] == "needs_credentials" else "❌")

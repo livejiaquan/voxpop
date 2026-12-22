@@ -92,8 +92,10 @@ def classify(resp: Response) -> tuple[Status, str] | None:
     if code == 429:
         retry = resp.headers.get("retry-after")
         return Status.RATE_LIMITED, f"HTTP 429 rate limited{f'; retry after {retry}s' if retry else ''}"
-    if any(m in low for m in _CHALLENGE_MARKERS) or resp.headers.get("cf-mitigated") == "challenge":
-        return Status.BLOCKED, f"bot check page (HTTP {code}); voxpop does not solve or bypass these"
+    hit = next((m for m in _CHALLENGE_MARKERS if m in low), None)
+    if hit or resp.headers.get("cf-mitigated") == "challenge":
+        why = f"'{hit}'" if hit else "cf-mitigated header"
+        return Status.BLOCKED, f"bot check page (HTTP {code}, matched {why}); voxpop does not solve or bypass these"
     if code in (401, 403):
         if any(m in low for m in _LOGIN_MARKERS):
             return Status.LOGIN_REQUIRED, f"HTTP {code}: the platform asks for a login"
