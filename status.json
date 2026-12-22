@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-22 12:54 UTC",
+  "checked_at": "2026-12-22 17:35 UTC",
   "checks": [
     {
       "source": "ptt",
@@ -14,17 +14,29 @@
       "count": 3
     },
     {
-      "source": "bluesky",
-      "status": "needs_credentials",
-      "ok": false,
-      "count": 0,
-      "note": "HTTP 403: access refused. Bluesky refused anonymous access; set BLUESKY_HANDLE and BLUESKY_APP_PASSWORD (an app password, not your main password)"
+      "source": "lemmy",
+      "status": "ok",
+      "ok": true,
+      "count": 3
+    },
+    {
+      "source": "v2ex",
+      "status": "ok",
+      "ok": true,
+      "count": 3
     },
     {
       "source": "mastodon",
       "status": "ok",
       "ok": true,
       "count": 3
+    },
+    {
+      "source": "bluesky",
+      "status": "needs_credentials",
+      "ok": false,
+      "count": 0,
+      "note": "HTTP 403: access refused. Bluesky refused anonymous access; set BLUESKY_HANDLE and BLUESKY_APP_PASSWORD (an app password, not your main password)"
     },
     {
       "source": "youtube",
@@ -59,7 +71,36 @@
       "status": "partial",
       "ok": true,
       "count": 20,
-      "note": "40 comments; returned first 20"
+      "note": "56 comments; returned first 20"
+    },
+    {
+      "source": "lemmy",
+      "check": "thread",
+      "status": "ok",
+      "ok": true,
+      "count": 7
+    },
+    {
+      "source": "v2ex",
+      "check": "thread",
+      "status": "partial",
+      "ok": true,
+      "count": 20,
+      "note": "310 replies; returned 20"
+    },
+    {
+      "source": "lemmy",
+      "check": "feed",
+      "status": "ok",
+      "ok": true,
+      "count": 3
+    },
+    {
+      "source": "v2ex",
+      "check": "search",
+      "status": "ok",
+      "ok": true,
+      "count": 3
     }
   ],
   "diagnostics": {
@@ -80,7 +121,7 @@
       "cf_ray": true,
       "cf_mitigated": null,
       "title": "Attention Required! | Cloudflare",
-      "length": 5206,
+      "length": 5207,
       "has_r_ent": false
     }
   }
