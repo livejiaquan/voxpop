@@ -23,7 +23,25 @@ def _md_item(it: Item, depth: int = 0, out: list | None = None) -> list:
     return out
 
 
+def _md_rows(rows: list[dict]) -> None:
+    for r in rows:
+        mark = "ok " if r.get("ok") or r.get("status") in ("ok", "partial", "empty") else "-- "
+        bits = [r.get("source") or r.get("name"), r.get("status") or r.get("label"),
+                f"{r['count']} items" if "count" in r else None, r.get("note")]
+        print(mark + " · ".join(str(b) for b in bits if b))
+
+
 def _print(obj, md: bool):
+    if md and isinstance(obj, list):
+        return _md_rows(obj)
+    if md and isinstance(obj, dict) and "summary" in obj:
+        print(f"# digest: {obj['query']}")
+        _md_rows(obj["summary"])
+        for r in obj["results"]:
+            print(f"\n[{r['source']}]")
+            for it in r["items"]:
+                print(f"- {it.get('title') or (it.get('text') or '')[:120]}  <{it.get('url')}>")
+        return
     if md and isinstance(obj, Result):
         print(f"[{obj.source} · {obj.action} · {obj.status.value}]" + (f" {obj.note}" if obj.note else ""))
         for it in obj.items:
@@ -70,19 +88,33 @@ def main(argv=None):
 
     a = p.parse_args(argv)
     if a.cmd == "sources":
-        _print(core.sources(), a.md)
+        out = core.sources()
     elif a.cmd == "doctor":
-        _print(core.doctor(), a.md)
+        out = core.doctor()
     elif a.cmd == "search":
-        _print(core.search(a.source, a.query, limit=a.limit, sort=a.sort, board=a.board), a.md)
+        out = core.search(a.source, a.query, limit=a.limit, sort=a.sort, board=a.board)
     elif a.cmd == "feed":
-        _print(core.feed(a.source, a.target, limit=a.limit), a.md)
+        out = core.feed(a.source, a.target, limit=a.limit)
     elif a.cmd == "thread":
-        _print(core.thread(a.ref, source=a.source, max_comments=a.max_comments), a.md)
-    elif a.cmd == "digest":
+        out = core.thread(a.ref, source=a.source, max_comments=a.max_comments)
+    else:
         srcs = a.sources.split(",") if a.sources else None
-        _print(core.digest(a.query, srcs, per_source=a.per_source, ptt_board=a.board), a.md)
+        out = core.digest(a.query, srcs, per_source=a.per_source, ptt_board=a.board)
+    try:
+        _print(out, a.md)
+        sys.stdout.flush()
+    except BrokenPipeError:  # `voxpop ... | head` is fine
+        sys.stderr.close()
+        return 0
+    # exit 0 only if we actually saw something, so shell scripts can trust it
+    if isinstance(out, Result):
+        return 0 if out.status.usable else 2
+    if a.cmd == "digest":
+        return 0 if out["results"] else 2
+    if a.cmd == "doctor":
+        return 0 if any(r["ok"] for r in out) else 2
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

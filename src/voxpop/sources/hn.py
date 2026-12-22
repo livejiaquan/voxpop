@@ -4,6 +4,7 @@ import re
 
 from ..models import Item, Status, ts_to_iso
 from ..text import html_to_text
+from ..tree import build_tree
 from .base import Capability, Source
 
 API = "https://hn.algolia.com/api/v1"
@@ -66,32 +67,21 @@ class HackerNews(Source):
         if bad:
             return bad
         data = resp.json()
-        budget = [max_comments]
-
-        def build(node: dict) -> Item | None:
+        def to_item(node: dict) -> Item | None:
             if node.get("type") == "comment" and not node.get("text") and not node.get("children"):
                 return None  # deleted with no replies
-            it = Item(
+            return Item(
                 source=self.name, id=str(node["id"]),
                 url=f"https://news.ycombinator.com/item?id={node['id']}",
                 author=node.get("author"), title=node.get("title"),
                 text=html_to_text(node.get("text")), created_at=ts_to_iso(node.get("created_at_i")),
                 score=node.get("points"),
             )
-            for ch in node.get("children") or []:
-                if budget[0] <= 0:
-                    break
-                budget[0] -= 1
-                c = build(ch)
-                if c:
-                    it.replies.append(c)
-            return it
 
-        root = build(data)
+        root, truncated = build_tree(data, to_item, lambda n: n.get("children"), max_comments)
         if data.get("url"):
             root.extra["link"] = data["url"]
         root.reply_count = root.count() - 1
-        truncated = budget[0] <= 0
         return self.result("thread", Status.PARTIAL if truncated else Status.OK, items=[root],
                            truncated=truncated, query={"id": sid},
                            note=f"stopped at max_comments={max_comments}" if truncated else None)

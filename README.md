@@ -1,5 +1,8 @@
 # voxpop
 
+[![tests](https://github.com/livejiaquan/voxpop/actions/workflows/ci.yml/badge.svg)](https://github.com/livejiaquan/voxpop/actions/workflows/ci.yml)
+[![live check](https://github.com/livejiaquan/voxpop/actions/workflows/live.yml/badge.svg)](STATUS.md)
+
 **Let your AI agent read what people are saying — without logging in, without getting banned, and without lying to you when it can't see.**
 
 voxpop is an MCP server and CLI that gives Claude Code, Codex, Cursor or any MCP client read access to public conversations: posts **and their full comment threads**, as one reply tree, in the same shape for every platform.
@@ -29,7 +32,7 @@ Statuses: `ok` · `partial` · `empty` · `not_found` · `needs_credentials` · 
 | --- | --- | --- | --- | --- |
 | PTT 批踢踢 | ✅ (per board) | ✅ 推/噓/→ | ✅ board | nothing |
 | Hacker News | ✅ | ✅ full tree | ✅ front/new/ask/show | nothing |
-| Bluesky | ✅ | ✅ full tree | ✅ handle | nothing (app password only if Bluesky refuses anonymous search) |
+| Bluesky | 🔑 | ✅ full tree | ✅ handle | search: a Bluesky app password (anonymous search is refused); threads and feeds: nothing |
 | Mastodon | ✅ #hashtags | ✅ full tree | ✅ #tag / @user | nothing (token for full-text search) |
 | YouTube | ✅ | ✅ comments + replies | | your free `YOUTUBE_API_KEY` |
 | Threads | ✅ | ✅ conversation tree | | your `THREADS_ACCESS_TOKEN` (official API) |
@@ -57,7 +60,9 @@ Ask your agent things like:
 
 - "What are PTT Soft_Job people saying about 面試 this week? Read the top 3 threads."
 - "Summarise the Hacker News discussion on this link and the strongest objections."
-- "Compare how Bluesky and HN reacted to the new MCP spec."
+- "Compare how HN and Mastodon #mcp reacted to the new MCP spec."
+
+Search results carry an `id`; pass `"<source>:<id>"` (e.g. `ptt:Soft_Job/M.1766300000.A.1B2`) to `voxpop_thread` to open the full thread. Long threads keep the comments closest to the post first.
 
 Tools: `voxpop_search`, `voxpop_thread`, `voxpop_feed`, `voxpop_digest` (several sources at once), `voxpop_sources`, `voxpop_doctor` (what works from this machine right now).
 
@@ -68,14 +73,16 @@ pip install git+https://github.com/livejiaquan/voxpop
 voxpop feed ptt Soft_Job --md
 voxpop search ptt "面試" --board Soft_Job
 voxpop thread "https://news.ycombinator.com/item?id=1" --md
-voxpop digest "model context protocol" --sources hn,bluesky,mastodon
+voxpop digest "mcp" --board Soft_Job --md
 voxpop doctor
 ```
+
+The CLI exits `0` when it read something (even an honest "no results") and `2` when it couldn't look, so scripts can trust it.
 
 ## Rules voxpop keeps
 
 - Read-only. No posting, liking, following or messaging.
-- No logins with your accounts, no cookies, no CAPTCHA solving, no bot-check bypassing, no rotating proxies.
+- No logins with your accounts, no session cookies, no CAPTCHA solving, no bot-check bypassing, no rotating proxies. (The one cookie sent is PTT's public `over18=1`, the same as clicking "I am 18" on its age notice.)
 - Identifies itself in its User-Agent and waits between requests to the same site.
 - Returns what the platform shows publicly, at the moment you ask. It keeps no database.
 

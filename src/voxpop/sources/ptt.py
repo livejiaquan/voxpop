@@ -61,7 +61,7 @@ class PTT(Source):
                 continue  # deleted post
             href = a.get("href", "")
             items.append(Item(
-                source=self.name, id=href.rsplit("/", 1)[-1].removesuffix(".html"),
+                source=self.name, id="/".join(href.strip("/").split("/")[1:3]).removesuffix(".html"),
                 url=BASE + href, title=a.get_text(strip=True),
                 author=(ent.select_one("div.meta div.author") or a).get_text(strip=True) or None,
                 score=_nrec(ent.select_one("div.nrec").get_text() if ent.select_one("div.nrec") else ""),

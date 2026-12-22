@@ -62,6 +62,10 @@ class Source:
         host = urlparse(url).netloc.lower()
         return any(host == h or host.endswith("." + h) for h in self.hosts)
 
+    def default_search_skip(self) -> str | None:
+        """Reason to leave this source out of a default multi-source search, or None."""
+        return None
+
     # ---- actions -------------------------------------------------------
     def search(self, query: str, limit: int = 10, **opts) -> Result:
         return self.result("search", Status.UNSUPPORTED, note=f"{self.name} has no search")

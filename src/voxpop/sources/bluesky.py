@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 
 from ..models import Item, Status
+from ..tree import build_tree
 from .base import Capability, Source
 
 PUBLIC = "https://public.api.bsky.app/xrpc"
@@ -63,6 +64,14 @@ class Bluesky(Source):
             extra={k: p[k] for k in ("repostCount", "quoteCount") if p.get(k) is not None},
         )
 
+    def default_search_skip(self):
+        if self.missing_credentials_for_search():
+            return "Bluesky search refuses anonymous access; set BLUESKY_HANDLE and BLUESKY_APP_PASSWORD"
+        return None
+
+    def missing_credentials_for_search(self) -> bool:
+        return not (self.env("BLUESKY_HANDLE") and self.env("BLUESKY_APP_PASSWORD"))
+
     def search(self, query: str, limit: int = 10, sort: str = "top", **_):
         params = {"q": query, "limit": min(limit, 100), "sort": "latest" if sort in ("recent", "new", "latest") else "top"}
         resp, bad, via = self._call("search", "app.bsky.feed.searchPosts", params)
@@ -98,24 +107,11 @@ class Bluesky(Source):
         resp, bad, via = self._call("thread", "app.bsky.feed.getPostThread", {"uri": uri, "depth": 10, "parentHeight": 0})
         if bad:
             return bad
-        budget = [max_comments]
-
-        def build(node: dict) -> Item | None:
-            if not node or "post" not in node:
-                return None  # notFoundPost / blockedPost
-            it = self._post(node["post"])
-            for ch in node.get("replies") or []:
-                if budget[0] <= 0:
-                    break
-                budget[0] -= 1
-                c = build(ch)
-                if c:
-                    it.replies.append(c)
-            return it
-
-        root = build(resp.json().get("thread") or {})
+        root, truncated = build_tree(
+            resp.json().get("thread") or {},
+            lambda n: self._post(n["post"]) if n and "post" in n else None,  # skips notFound/blocked posts
+            lambda n: n.get("replies"), max_comments)
         if not root:
             return self.result("thread", Status.NOT_FOUND, note="post not found or not visible")
-        truncated = budget[0] <= 0
         return self.result("thread", Status.PARTIAL if truncated else Status.OK, items=[root], via=via,
                            truncated=truncated, query={"uri": uri})

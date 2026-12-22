@@ -94,7 +94,10 @@ def classify(resp: Response) -> tuple[Status, str] | None:
     if code == 429:
         retry = resp.headers.get("retry-after")
         return Status.RATE_LIMITED, f"HTTP 429 rate limited{f'; retry after {retry}s' if retry else ''}"
-    hit = next((m for m in _CHALLENGE_MARKERS if m in low), None)
+    # A real page that merely *mentions* "just a moment..." or 請先登入 must not count as a wall,
+    # so text markers are only trusted on error responses or pages too short to be real content.
+    suspicious = code >= 400 or len(resp.text or "") < 15000
+    hit = next((m for m in _CHALLENGE_MARKERS if m in low), None) if suspicious else None
     if not hit and (code >= 400 or len(resp.text or "") < 6000):
         hit = next((m for m in _WEAK_CHALLENGE_MARKERS if m in low), None)
     if hit or resp.headers.get("cf-mitigated") == "challenge":
@@ -110,7 +113,7 @@ def classify(resp: Response) -> tuple[Status, str] | None:
         return Status.ERROR, f"HTTP {code} from the platform"
     if code >= 400:
         return Status.ERROR, f"HTTP {code}"
-    if any(m in low for m in _LOGIN_MARKERS) and len(low) < 8000:
+    if any(m in low for m in _LOGIN_MARKERS) and len(resp.text or "") < 3000:
         return Status.LOGIN_REQUIRED, "the page is a login wall"
     return None
 

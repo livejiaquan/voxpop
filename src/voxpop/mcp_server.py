@@ -37,9 +37,11 @@ def voxpop_search(source: str, query: str, limit: int = 10, sort: str = "top", b
 
 
 @mcp.tool()
-def voxpop_thread(url: str, max_comments: int = 200, source: str | None = None) -> dict:
-    """Read one post and its comments as a reply tree, from a link (or an id from voxpop_search)."""
-    return core.thread(url, source=source, max_comments=max_comments).to_dict()
+def voxpop_thread(url: str, max_comments: int = 100, source: str | None = None) -> dict:
+    """Read one post and its comments as a reply tree, from a link, or from a search result's id
+    as '<source>:<id>' (e.g. 'ptt:Gossiping/M.1700000000.A.123', 'hn:4321'). Comments are kept
+    breadth-first, so top-level replies are never crowded out by one long sub-thread."""
+    return core.thread(url, source=source, max_comments=max_comments).to_dict(max_text=1500)
 
 
 @mcp.tool()
