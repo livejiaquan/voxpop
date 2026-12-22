@@ -21,7 +21,6 @@ USER_AGENT = f"voxpop/{__version__} (+https://github.com/livejiaquan/voxpop)"
 # Text that only appears on bot checks / challenge pages.
 _CHALLENGE_MARKERS = (
     "cf-chl-",
-    "challenge-platform",
     "just a moment...",
     "attention required! | cloudflare",
     "checking your browser",
@@ -29,6 +28,9 @@ _CHALLENGE_MARKERS = (
     "px-captcha",
     "verify you are human",
 )
+# Cloudflare also injects a passive "challenge-platform" script into normal pages, so this one
+# only counts when the response is an error or too small to be a real page.
+_WEAK_CHALLENGE_MARKERS = ("challenge-platform",)
 _LOGIN_MARKERS = (
     "log in to continue",
     "login to continue",
@@ -93,6 +95,8 @@ def classify(resp: Response) -> tuple[Status, str] | None:
         retry = resp.headers.get("retry-after")
         return Status.RATE_LIMITED, f"HTTP 429 rate limited{f'; retry after {retry}s' if retry else ''}"
     hit = next((m for m in _CHALLENGE_MARKERS if m in low), None)
+    if not hit and (code >= 400 or len(resp.text or "") < 6000):
+        hit = next((m for m in _WEAK_CHALLENGE_MARKERS if m in low), None)
     if hit or resp.headers.get("cf-mitigated") == "challenge":
         why = f"'{hit}'" if hit else "cf-mitigated header"
         return Status.BLOCKED, f"bot check page (HTTP {code}, matched {why}); voxpop does not solve or bypass these"

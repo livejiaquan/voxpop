@@ -28,3 +28,13 @@ def test_403_plain_is_blocked_and_login_wall_is_login_required():
 def test_404_and_500():
     assert classify(r(404))[0] == Status.NOT_FOUND
     assert classify(r(502))[0] == Status.ERROR
+
+
+def test_passive_cloudflare_script_on_a_real_page_is_not_a_block():
+    page = "<title>看板 Soft_Job 文章列表</title>" + "<div class=r-ent>x</div>" * 400 + \
+           "<script src='/cdn-cgi/challenge-platform/scripts/jsd/main.js'></script>"
+    assert classify(r(200, page)) is None
+
+
+def test_challenge_platform_on_error_page_is_a_block():
+    assert classify(r(403, "<script src='/cdn-cgi/challenge-platform/h/b'></script>"))[0] == Status.BLOCKED
