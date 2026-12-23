@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23 12:50 UTC",
+  "checked_at": "2026-12-23 12:52 UTC",
   "checks": [
     {
       "source": "ptt",
@@ -78,7 +78,7 @@
       "check": "thread",
       "status": "ok",
       "ok": true,
-      "count": 0
+      "count": 1
     },
     {
       "source": "v2ex",
@@ -136,7 +136,7 @@
       "cf_ray": true,
       "cf_mitigated": null,
       "title": "Attention Required! | Cloudflare",
-      "length": 5209,
+      "length": 5207,
       "has_r_ent": false
     }
   }
