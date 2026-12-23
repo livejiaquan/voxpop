@@ -14,15 +14,15 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     checks = core.doctor()
     # one comment-thread read per keyless source, using whatever the feed returned
-    for src, target in (("hn", "front"), ("ptt", "Soft_Job"), ("lemmy", ""), ("v2ex", "hot"), ("dcard", "talk")):
+    for src, target in (("hn", "front"), ("ptt", "Soft_Job"), ("lemmy", ""), ("v2ex", "hot"), ("bluesky", "bsky.app"), ("dcard", "talk")):
         r = core.feed(src, target, limit=1)
         if r.items and r.items[0].url:
             t = core.thread(r.items[0].url, source=src, max_comments=20)
             checks.append({"source": src, "check": "thread", "status": t.status.value, "ok": t.status.usable,
                            "count": t.items[0].count() - 1 if t.items else 0,
                            **({"note": t.note} if t.note else {})})
-    for src, action in (("lemmy", "feed"), ("v2ex", "search")):
-        r = core.feed(src, "", limit=3) if action == "feed" else core.search(src, "python", limit=3)
+    for src, action, target in (("lemmy", "feed", ""), ("v2ex", "search", "python"), ("bluesky", "feed", "bsky.app")):
+        r = core.feed(src, target, limit=3) if action == "feed" else core.search(src, target, limit=3)
         checks.append({"source": src, "check": action, "status": r.status.value, "ok": r.status.usable,
                        "count": len(r.items), **({"note": r.note} if r.note else {})})
     # raw diagnostics for sources that came back blocked: status, server, page title (no post content)
