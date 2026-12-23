@@ -115,4 +115,5 @@ class Bluesky(Source):
         if not root:
             return self.result("thread", Status.NOT_FOUND, note="post not found or not visible")
         return self.result("thread", Status.PARTIAL if truncated else Status.OK, items=[root], via=via,
-                           truncated=truncated, query={"uri": uri})
+                           truncated=truncated, query={"uri": uri},
+                           note=f"stopped at max_comments={max_comments}" if truncated else None)

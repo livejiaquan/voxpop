@@ -104,7 +104,7 @@ def doctor() -> list[dict]:
     probes = {
         "hn": lambda s: s.feed("front", limit=3),
         "ptt": lambda s: s.feed("Soft_Job", limit=3),
-        "bluesky": lambda s: s.search("news", limit=3),
+        "bluesky": lambda s: s.feed("bsky.app", limit=3),  # search needs an app password; feeds and threads don't
         "mastodon": lambda s: s.search("#news", limit=3),
         "lemmy": lambda s: s.search("python", limit=3),
         "v2ex": lambda s: s.feed("hot", limit=3),
@@ -119,6 +119,9 @@ def doctor() -> list[dict]:
                         "note": f"needs {', '.join(s.missing_credentials())}"})
             continue
         r = _run(n, "doctor", lambda: probes[n](s))
+        note = r.note
+        if n == "bluesky" and r.status.usable and s.default_search_skip():
+            note = "threads and profiles work; search needs BLUESKY_HANDLE + BLUESKY_APP_PASSWORD"
         out.append({"source": n, "status": r.status.value, "ok": r.status.usable, "count": len(r.items),
-                    **({"note": r.note} if r.note else {})})
+                    **({"note": note} if note else {})})
     return out

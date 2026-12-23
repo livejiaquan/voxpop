@@ -7,7 +7,7 @@
 
 voxpop is an MCP server and CLI that gives Claude Code, Codex, Cursor or any MCP client read access to public conversations: posts **and their full comment threads**, as one reply tree, in the same shape for every platform.
 
-**Works today with zero setup:** Hacker News · Lemmy · PTT 批踢踢 · V2EX · Mastodon. With your own official key: YouTube · Threads · Bluesky search.
+**Works today with zero setup:** Hacker News · Lemmy · PTT 批踢踢 · V2EX · Mastodon · Bluesky threads and profiles. With your own official key: YouTube · Threads · Bluesky search.
 
 ```console
 $ voxpop doctor --md
@@ -16,7 +16,7 @@ ok  hn · ok · 3 items
 ok  lemmy · ok · 3 items
 ok  v2ex · ok · 3 items
 ok  mastodon · ok · 3 items
---  bluesky · needs_credentials · Bluesky refused anonymous access; set BLUESKY_HANDLE and BLUESKY_APP_PASSWORD
+ok  bluesky · ok · 3 items · threads and profiles work; search needs BLUESKY_HANDLE + BLUESKY_APP_PASSWORD
 --  youtube · needs_credentials · needs YOUTUBE_API_KEY
 --  threads · needs_credentials · needs THREADS_ACCESS_TOKEN
 --  dcard · blocked · bot check page (HTTP 403); voxpop does not solve or bypass these
