@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23 06:52 UTC",
+  "checked_at": "2026-12-23 09:50 UTC",
   "checks": [
     {
       "source": "ptt",
@@ -71,14 +71,14 @@
       "status": "partial",
       "ok": true,
       "count": 20,
-      "note": "59 comments; returned first 20"
+      "note": "63 comments; returned first 20"
     },
     {
       "source": "lemmy",
       "check": "thread",
       "status": "ok",
       "ok": true,
-      "count": 0
+      "count": 4
     },
     {
       "source": "v2ex",
@@ -86,7 +86,7 @@
       "status": "partial",
       "ok": true,
       "count": 20,
-      "note": "163 replies; returned 20"
+      "note": "188 replies; returned 20"
     },
     {
       "source": "bluesky",
@@ -136,7 +136,7 @@
       "cf_ray": true,
       "cf_mitigated": null,
       "title": "Attention Required! | Cloudflare",
-      "length": 5205,
+      "length": 5209,
       "has_r_ent": false
     }
   }
