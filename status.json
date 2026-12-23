@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23 06:50 UTC",
+  "checked_at": "2026-12-23 06:52 UTC",
   "checks": [
     {
       "source": "ptt",
@@ -33,10 +33,10 @@
     },
     {
       "source": "bluesky",
-      "status": "needs_credentials",
-      "ok": false,
-      "count": 0,
-      "note": "HTTP 403: access refused. Bluesky refused anonymous access; set BLUESKY_HANDLE and BLUESKY_APP_PASSWORD (an app password, not your main password)"
+      "status": "ok",
+      "ok": true,
+      "count": 3,
+      "note": "threads and profiles work; search needs BLUESKY_HANDLE + BLUESKY_APP_PASSWORD"
     },
     {
       "source": "youtube",
@@ -93,7 +93,8 @@
       "check": "thread",
       "status": "partial",
       "ok": true,
-      "count": 20
+      "count": 20,
+      "note": "stopped at max_comments=20"
     },
     {
       "source": "lemmy",
@@ -135,7 +136,7 @@
       "cf_ray": true,
       "cf_mitigated": null,
       "title": "Attention Required! | Cloudflare",
-      "length": 5209,
+      "length": 5205,
       "has_r_ent": false
     }
   }
