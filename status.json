@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23 03:55 UTC",
+  "checked_at": "2026-12-23 06:50 UTC",
   "checks": [
     {
       "source": "ptt",
@@ -78,7 +78,7 @@
       "check": "thread",
       "status": "ok",
       "ok": true,
-      "count": 2
+      "count": 0
     },
     {
       "source": "v2ex",
@@ -86,7 +86,14 @@
       "status": "partial",
       "ok": true,
       "count": 20,
-      "note": "129 replies; returned 20"
+      "note": "163 replies; returned 20"
+    },
+    {
+      "source": "bluesky",
+      "check": "thread",
+      "status": "partial",
+      "ok": true,
+      "count": 20
     },
     {
       "source": "lemmy",
@@ -101,6 +108,13 @@
       "status": "ok",
       "ok": true,
       "count": 3
+    },
+    {
+      "source": "bluesky",
+      "check": "feed",
+      "status": "ok",
+      "ok": true,
+      "count": 3
     }
   ],
   "diagnostics": {
@@ -111,7 +125,7 @@
       "cf_ray": true,
       "cf_mitigated": null,
       "title": "看板 Soft_Job 文章列表 - 批踢踢實業坊",
-      "length": 20429,
+      "length": 20430,
       "has_r_ent": true
     },
     "dcard": {
