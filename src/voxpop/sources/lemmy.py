@@ -57,9 +57,19 @@ class Lemmy(Source):
                            query={**query, "instance": self.instance})
 
     def search(self, query: str, limit: int = 10, sort: str = "top", **_):
-        params = {"q": query, "type_": "Posts", "listing_type": "All", "limit": min(limit, 50),
+        words = [w.lower() for w in query.split() if len(w) > 1]
+        params = {"q": query, "type_": "Posts", "listing_type": "All",
+                  "limit": min(limit * (4 if len(words) > 1 else 1), 50),
                   "sort": "New" if sort in ("recent", "new", "latest") else "TopAll"}
-        return self._posts("search", "search", params, limit, {"q": query, "sort": params["sort"]})
+        r = self._posts("search", "search", params, 50, {"q": query, "sort": params["sort"]})
+        if len(words) > 1 and r.items:
+            # Lemmy matches any word, so "cursor pricing" returns popular posts about pricing in general;
+            # keep posts that mention every word.
+            r.items = [it for it in r.items if all(w in f"{it.title or ''} {it.text or ''}".lower() for w in words)]
+            if not r.items:
+                r.status = Status.EMPTY
+        r.items = r.items[:limit]
+        return r
 
     def feed(self, target: str = "", limit: int = 20, **_):
         params = {"sort": "Hot", "limit": min(limit, 50), "type_": "All"}

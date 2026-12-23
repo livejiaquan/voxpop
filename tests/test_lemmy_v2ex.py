@@ -42,3 +42,10 @@ def test_v2ex_thread_flat_floors(reg, router):
 def test_v2ex_unknown_node_is_not_found(reg, router):
     router.add("/topics/show.json", {"status": "error"})
     assert core.feed("v2ex", "nope").status == Status.NOT_FOUND
+
+
+def test_lemmy_multiword_search_keeps_posts_with_every_word(reg, router):
+    other = {**PV, "post": {**PV["post"], "id": 6, "name": "Rust jobs", "body": "hiring"}}
+    router.add("/api/v3/search", {"posts": [other, {**PV, "post": {**PV["post"], "body": "rust 2025 pricing"}}]})
+    r = core.search("lemmy", "rust pricing")
+    assert [i.id for i in r.items] == ["5"]
