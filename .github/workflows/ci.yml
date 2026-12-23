@@ -15,3 +15,15 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: pip install -e ".[dev]"
       - run: pytest -q
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t voxpop-test .
+      - run: docker run --rm --entrypoint voxpop voxpop-test --version
+      - name: image carries the MCP Registry ownership label
+        run: test "$(docker inspect -f '{{ index .Config.Labels "io.modelcontextprotocol.server.name" }}' voxpop-test)" = "io.github.livejiaquan/voxpop"
+      - name: MCP server answers initialize over stdio inside the container
+        run: |
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' \
+            | timeout 20 docker run -i --rm voxpop-test | head -n 1 | grep -q '"serverInfo"'

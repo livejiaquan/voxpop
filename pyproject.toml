@@ -1,6 +1,6 @@
 [project]
 name = "voxpop"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Let your AI agent read what people are saying on public social platforms: no login, no cookies, honest results."
 readme = "README.md"
 requires-python = ">=3.10"

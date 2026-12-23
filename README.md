@@ -1,5 +1,7 @@
 # voxpop
 
+<!-- mcp-name: io.github.livejiaquan/voxpop -->
+
 [![tests](https://github.com/livejiaquan/voxpop/actions/workflows/ci.yml/badge.svg)](https://github.com/livejiaquan/voxpop/actions/workflows/ci.yml)
 [![live check](https://github.com/livejiaquan/voxpop/actions/workflows/live.yml/badge.svg)](STATUS.md)
 

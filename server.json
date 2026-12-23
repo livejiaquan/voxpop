@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.livejiaquan/voxpop",
+  "title": "voxpop",
+  "description": "Read public discussion threads (HN, Lemmy, PTT, V2EX, Mastodon, Bluesky) without logging in.",
+  "repository": {
+    "url": "https://github.com/livejiaquan/voxpop",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/livejiaquan/voxpop:0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {"name": "LEMMY_INSTANCE", "description": "Lemmy instance to search from (default lemmy.world)", "isRequired": false},
+        {"name": "MASTODON_INSTANCE", "description": "Mastodon instance (default mastodon.social)", "isRequired": false},
+        {"name": "MASTODON_ACCESS_TOKEN", "description": "Optional, enables full-text Mastodon search", "isRequired": false, "isSecret": true},
+        {"name": "BLUESKY_HANDLE", "description": "Optional, enables Bluesky search", "isRequired": false},
+        {"name": "BLUESKY_APP_PASSWORD", "description": "Optional Bluesky app password (not your main password)", "isRequired": false, "isSecret": true},
+        {"name": "YOUTUBE_API_KEY", "description": "Optional, enables YouTube", "isRequired": false, "isSecret": true},
+        {"name": "THREADS_ACCESS_TOKEN", "description": "Optional, enables Threads (official API)", "isRequired": false, "isSecret": true}
+      ]
+    }
+  ]
+}
