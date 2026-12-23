@@ -46,7 +46,7 @@ class Item:
     extra: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self, compact: bool = True, max_text: int | None = None) -> dict[str, Any]:
-        text = self.text
+        text = self.text or ""  # link posts (Lemmy, HN) often have no body
         if max_text and len(text) > max_text:
             text = text[:max_text].rstrip() + "…"
         d: dict[str, Any] = {

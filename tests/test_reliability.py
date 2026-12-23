@@ -71,3 +71,7 @@ def test_mastodon_prefixed_id(reg, router):
 
 def test_bad_ref_is_unsupported_not_error(reg):
     assert core.thread("hn:abc").status == Status.UNSUPPORTED
+
+
+def test_post_without_body_survives_truncation():
+    assert Item(source="lemmy", id="1", text=None).to_dict(max_text=10)["text"] == ""
