@@ -9,6 +9,8 @@
 
 voxpop is an MCP server and CLI that gives Claude Code, Codex, Cursor or any MCP client read access to public conversations: posts **and their full comment threads**, as one reply tree, in the same shape for every platform.
 
+![voxpop digest "vibe coding" across Hacker News, Lemmy and V2EX: real output](docs/demo.svg)
+
 **Works today with zero setup:** Hacker News · Lemmy · PTT 批踢踢 · V2EX · Mastodon · Bluesky threads and profiles. With your own official key: YouTube · Threads · Bluesky search.
 
 ```console
