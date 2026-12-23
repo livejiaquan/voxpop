@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23 00:51 UTC",
+  "checked_at": "2026-12-23 03:53 UTC",
   "checks": [
     {
       "source": "ptt",
@@ -71,14 +71,14 @@
       "status": "partial",
       "ok": true,
       "count": 20,
-      "note": "56 comments; returned first 20"
+      "note": "59 comments; returned first 20"
     },
     {
       "source": "lemmy",
       "check": "thread",
       "status": "ok",
       "ok": true,
-      "count": 12
+      "count": 2
     },
     {
       "source": "v2ex",
@@ -86,7 +86,7 @@
       "status": "partial",
       "ok": true,
       "count": 20,
-      "note": "317 replies; returned 20"
+      "note": "128 replies; returned 20"
     },
     {
       "source": "lemmy",
