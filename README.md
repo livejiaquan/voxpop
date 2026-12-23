@@ -67,15 +67,29 @@ Statuses: `ok` · `partial` · `empty` · `not_found` · `needs_credentials` · 
 
 ## Install
 
+[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=voxpop&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyItLWZyb20iLCJnaXQraHR0cHM6Ly9naXRodWIuY29tL2xpdmVqaWFxdWFuL3ZveHBvcCIsInZveHBvcC1tY3AiXX0%3D)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_voxpop-0098FF?logo=visualstudiocode)](https://insiders.vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522voxpop%2522%252C%2522command%2522%253A%2522uvx%2522%252C%2522args%2522%253A%255B%2522--from%2522%252C%2522git%252Bhttps%253A%2F%2Fgithub.com%2Flivejiaquan%2Fvoxpop%2522%252C%2522voxpop-mcp%2522%255D%257D)
+
+Needs [uv](https://docs.astral.sh/uv/) (`uvx`). Nothing else: no account, no browser, no API key.
+
 ```bash
 # Claude Code
 claude mcp add voxpop -- uvx --from git+https://github.com/livejiaquan/voxpop voxpop-mcp
+```
 
+```toml
 # Codex: ~/.codex/config.toml
 [mcp_servers.voxpop]
 command = "uvx"
 args = ["--from", "git+https://github.com/livejiaquan/voxpop", "voxpop-mcp"]
 ```
+
+```json
+// Claude Desktop, Cursor, Windsurf, Cline: the mcpServers block of their config
+{ "mcpServers": { "voxpop": { "command": "uvx", "args": ["--from", "git+https://github.com/livejiaquan/voxpop", "voxpop-mcp"] } } }
+```
+
+For Claude Code there is also a skill that teaches the agent the search → read thread → cite workflow: copy [`skills/voxpop`](skills/voxpop) into `~/.claude/skills/`.
 
 Optional settings go in the environment: `LEMMY_INSTANCE`, `YOUTUBE_API_KEY`, `THREADS_ACCESS_TOKEN`, `BLUESKY_HANDLE` + `BLUESKY_APP_PASSWORD`, `MASTODON_INSTANCE`, `MASTODON_ACCESS_TOKEN`.
 

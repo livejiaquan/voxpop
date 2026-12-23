@@ -10,7 +10,8 @@ except ImportError:  # mcp 1.x
     from mcp.server.fastmcp import FastMCP as _Server
 
 INSTRUCTIONS = (
-    "voxpop reads public posts and comments from PTT, Hacker News, Bluesky, Mastodon, YouTube, Threads and Dcard "
+    "voxpop reads public posts and comments from Hacker News, Lemmy, PTT, V2EX, Mastodon, Bluesky, YouTube, Threads "
+    "and Dcard "
     "without logging in. Every result has a status. 'blocked', 'login_required', 'rate_limited', "
     "'needs_credentials' and 'error' mean voxpop could not see the content: say so, do not conclude that "
     "nobody is talking about it. Cite the url of each post you quote."
