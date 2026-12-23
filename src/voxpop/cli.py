@@ -40,7 +40,11 @@ def _print(obj, md: bool):
         return _md_rows(obj)
     if md and isinstance(obj, dict) and "summary" in obj:
         print(f"# digest: {obj['query']}")
-        _md_rows(obj["summary"])
+        read = [r for r in obj["summary"] if r["status"] in ("ok", "partial", "empty")]
+        other = [r for r in obj["summary"] if r not in read]
+        _md_rows(read)
+        if other:  # one line, so the reason each source was skipped is visible without burying the results
+            print("--  not read: " + "; ".join(f"{r['source']} ({r['status']})" for r in other))
         for r in obj["results"]:
             print(f"\n[{r['source']}]")
             for it in r["items"]:

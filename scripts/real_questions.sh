@@ -5,6 +5,7 @@ set -u
 VP="uvx --from git+https://github.com/livejiaquan/voxpop@${GITHUB_SHA:-main} voxpop"
 run() { echo; echo "===== \$ voxpop $*"; $VP "$@" | head -n 60; echo "[exit ${PIPESTATUS[0]}]"; }
 run --version
+run digest "vibe coding" --sources hn,lemmy,v2ex -n 3 --md
 run doctor --md
 run digest "cursor pricing" --md
 run search ptt "面試" --board Soft_Job -n 3 --md
