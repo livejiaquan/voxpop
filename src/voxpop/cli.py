@@ -25,8 +25,12 @@ def _md_item(it: Item, depth: int = 0, out: list | None = None) -> list:
 
 def _md_rows(rows: list[dict]) -> None:
     for r in rows:
-        mark = "ok " if r.get("ok") or r.get("status") in ("ok", "partial", "empty") else "-- "
-        bits = [r.get("source") or r.get("name"), r.get("status") or r.get("label"),
+        good = r.get("ok") or r.get("ready") or r.get("status") in ("ok", "partial", "empty")
+        mark = "ok  " if good else "--  "
+        needs = r.get("credentials_missing") if r.get("ready") is False else None
+        can = ",".join(r["can"]) if isinstance(r.get("can"), list) else None
+        bits = [r.get("source") or r.get("name"), r.get("status") or can,
+                f"needs {', '.join(needs)}" if needs else None,
                 f"{r['count']} items" if "count" in r else None, r.get("note")]
         print(mark + " · ".join(str(b) for b in bits if b))
 
@@ -59,28 +63,30 @@ def main(argv=None):
     p.add_argument("--version", action="version", version=__version__)
     p.add_argument("--md", action="store_true", help="readable output instead of JSON")
     sub = p.add_subparsers(dest="cmd", required=True)
+    md = argparse.ArgumentParser(add_help=False)
+    md.add_argument("--md", action="store_true", default=argparse.SUPPRESS, help="readable output instead of JSON")
 
-    sub.add_parser("sources", help="list sources and what they need")
-    sub.add_parser("doctor", help="check which sources work right now")
+    sub.add_parser("sources", parents=[md], help="list sources and what they need")
+    sub.add_parser("doctor", parents=[md], help="check which sources work right now")
 
-    s = sub.add_parser("search", help="search one source")
+    s = sub.add_parser("search", parents=[md], help="search one source")
     s.add_argument("source")
     s.add_argument("query")
     s.add_argument("-n", "--limit", type=int, default=10)
-    s.add_argument("--sort", default="top", choices=["top", "recent"])
+    s.add_argument("--sort", default="top", choices=["top", "recent"], help="top (default) or recent")
     s.add_argument("--board", help="PTT board, e.g. Gossiping")
 
-    f = sub.add_parser("feed", help="latest posts from a board / feed / tag / user")
+    f = sub.add_parser("feed", parents=[md], help="latest posts from a board / feed / tag / user")
     f.add_argument("source")
     f.add_argument("target", nargs="?", default="")
     f.add_argument("-n", "--limit", type=int, default=20)
 
-    t = sub.add_parser("thread", help="read a post and its comments from a link")
+    t = sub.add_parser("thread", parents=[md], help="read a post and its comments from a link")
     t.add_argument("ref")
     t.add_argument("--source")
     t.add_argument("-n", "--max-comments", type=int, default=200)
 
-    d = sub.add_parser("digest", help="search several sources at once")
+    d = sub.add_parser("digest", parents=[md], help="search several sources at once")
     d.add_argument("query")
     d.add_argument("--sources", help="comma-separated, default: all ready sources")
     d.add_argument("-n", "--per-source", type=int, default=5)

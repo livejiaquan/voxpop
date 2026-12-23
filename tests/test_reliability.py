@@ -46,3 +46,28 @@ def test_cli_exit_code_reflects_result(reg, router, capsys):
     router.add("/search", {"hits": []})
     assert cli.main(["search", "hn", "x"]) == 0  # empty is still a real answer
     assert cli.main(["search", "nope", "x"]) == 2
+
+
+def test_md_flag_works_after_subcommand(reg, router, capsys):
+    router.add("/search", {"hits": []})
+    assert cli.main(["search", "hn", "x", "--md"]) == 0
+    assert capsys.readouterr().out.startswith("[hn")
+    cli.main(["sources", "--md"])
+    assert "ok  hn" in capsys.readouterr().out
+
+
+def test_every_item_has_a_ref_that_opens_it(reg, router):
+    router.add("/search", {"hits": [{"objectID": "7", "title": "t", "created_at_i": 1}]})
+    router.add("/items/7", {"id": 7, "type": "story", "title": "t", "children": []})
+    ref = core.search("hn", "x").to_dict()["items"][0]["ref"]
+    assert ref == "hn:7" and core.thread(ref).status == Status.OK
+
+
+def test_mastodon_prefixed_id(reg, router):
+    router.add("/api/v1/statuses/99/context", {"descendants": []})
+    router.add("/api/v1/statuses/99", {"id": "99", "content": "<p>hi</p>", "account": {"acct": "a"}})
+    assert core.thread("mastodon:99").status == Status.OK
+
+
+def test_bad_ref_is_unsupported_not_error(reg):
+    assert core.thread("hn:abc").status == Status.UNSUPPORTED

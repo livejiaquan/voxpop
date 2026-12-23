@@ -50,7 +50,7 @@ class Dcard(Source):
     def thread(self, ref: str, max_comments: int = 200, **_):
         m = re.search(r"/p/(\d+)", ref) or re.fullmatch(r"(?:dcard:)?(\d+)", ref.strip())
         if not m:
-            return self.result("thread", Status.ERROR, note=f"not a Dcard post: {ref}")
+            return self.result("thread", Status.UNSUPPORTED, note=f"not a Dcard post: {ref}")
         pid = m.group(1)
         resp, bad = self.get("thread", f"{API}/posts/{pid}")
         if bad:

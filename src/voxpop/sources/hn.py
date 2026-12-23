@@ -62,7 +62,7 @@ class HackerNews(Source):
     def thread(self, ref: str, max_comments: int = 200, **_):
         sid = self.parse_ref(ref)
         if not sid:
-            return self.result("thread", Status.ERROR, note=f"not a Hacker News item: {ref}")
+            return self.result("thread", Status.UNSUPPORTED, note=f"not a Hacker News item: {ref}")
         resp, bad = self.get("thread", f"{API}/items/{sid}")
         if bad:
             return bad

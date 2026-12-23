@@ -72,7 +72,7 @@ class Lemmy(Source):
         m = _POST_URL.match(ref)
         host, pid = (m.group(1), m.group(2)) if m else (self.instance, ref.strip().removeprefix("lemmy:"))
         if not pid.isdigit():
-            return self.result("thread", Status.ERROR, note=f"not a Lemmy post: {ref}")
+            return self.result("thread", Status.UNSUPPORTED, note=f"not a Lemmy post: {ref}")
         resp, bad = self._api(host, "thread", "post", {"id": pid})
         if bad:
             return bad

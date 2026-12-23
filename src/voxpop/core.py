@@ -53,13 +53,13 @@ def feed(source: str, target: str = "", limit: int = 20) -> Result:
 
 def thread(ref: str, source: str | None = None, max_comments: int = 100) -> Result:
     def go():
-        if not source and ref.split(":", 1)[0] in reg() and "://" not in ref:
+        if not source and ref.split(":", 1)[0] in reg():
             name, rest = ref.split(":", 1)  # "ptt:Board/M.123.A.456" or "hn:123" from search results
             return _src(name).thread(rest, max_comments=max_comments)
         s = _src(source) if source else source_for_url(ref, reg())
         if not s:
             return Result(source=source or "?", action="thread", status=Status.UNSUPPORTED,
-                          note="could not tell which platform this link is from; pass source=")
+                          note="could not tell which platform this link is from; give the source (MCP: source=, CLI: --source)")
         return s.thread(ref, max_comments=max_comments)
     return _run(source or "?", "thread", go)
 

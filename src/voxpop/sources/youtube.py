@@ -47,7 +47,7 @@ class YouTube(Source):
             return self._need_key("thread")
         m = _VID.search(ref) or re.fullmatch(r"([\w-]{11})", ref.strip())
         if not m:
-            return self.result("thread", Status.ERROR, note=f"not a YouTube video: {ref}")
+            return self.result("thread", Status.UNSUPPORTED, note=f"not a YouTube video: {ref}")
         vid = m.group(1)
         resp, bad = self.get("thread", f"{API}/videos", params={"part": "snippet,statistics", "id": vid, "key": key})
         if bad:

@@ -100,7 +100,7 @@ class PTT(Source):
     def search(self, query: str, limit: int = 10, board: str | None = None, **_):
         if not board:
             return self.result("search", Status.UNSUPPORTED,
-                               note="PTT search runs inside one board; pass board='Gossiping' (or another board)")
+                               note="PTT search runs inside one board; give a board, e.g. Gossiping (MCP: board=, CLI: --board)")
         r = self._collect("search", f"{BASE}/bbs/{board}/search", {"q": query}, limit, newest_first=False)
         r.query = {"q": query, "board": board}
         return r
@@ -110,7 +110,7 @@ class PTT(Source):
         if not url:
             m = re.fullmatch(r"(?:ptt:)?([\w-]+)/(M\.\d+\.A\.\w+)", ref.strip())
             if not m:
-                return self.result("thread", Status.ERROR, note=f"not a PTT article: {ref}")
+                return self.result("thread", Status.UNSUPPORTED, note=f"not a PTT article: {ref}")
             url = f"{BASE}/bbs/{m.group(1)}/{m.group(2)}.html"
         resp, bad = self.get("thread", url, headers=_COOKIE_HEADER)
         if bad:

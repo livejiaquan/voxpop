@@ -51,6 +51,7 @@ class Item:
             text = text[:max_text].rstrip() + "…"
         d: dict[str, Any] = {
             "id": self.id,
+            "ref": f"{self.source}:{self.id}",  # pass this to thread() to open the post
             "author": self.author,
             "created_at": self.created_at,
             "text": text,

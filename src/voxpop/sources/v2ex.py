@@ -63,7 +63,7 @@ class V2EX(Source):
         m = _TOPIC.search(ref)
         tid = m.group(1) if m else ref.strip().removeprefix("v2ex:")
         if not tid.isdigit():
-            return self.result("thread", Status.ERROR, note=f"not a V2EX topic: {ref}")
+            return self.result("thread", Status.UNSUPPORTED, note=f"not a V2EX topic: {ref}")
         resp, bad = self.get("thread", f"{API}/topics/show.json", params={"id": tid})
         if bad:
             return bad

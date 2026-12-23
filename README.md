@@ -89,7 +89,11 @@ args = ["--from", "git+https://github.com/livejiaquan/voxpop", "voxpop-mcp"]
 { "mcpServers": { "voxpop": { "command": "uvx", "args": ["--from", "git+https://github.com/livejiaquan/voxpop", "voxpop-mcp"] } } }
 ```
 
-For Claude Code there is also a skill that teaches the agent the search → read thread → cite workflow: copy [`skills/voxpop`](skills/voxpop) into `~/.claude/skills/`.
+For Claude Code there is also a [skill](skills/voxpop/SKILL.md) that teaches the agent the search → read thread → cite workflow:
+
+```bash
+mkdir -p ~/.claude/skills/voxpop && curl -fsSL https://raw.githubusercontent.com/livejiaquan/voxpop/main/skills/voxpop/SKILL.md -o ~/.claude/skills/voxpop/SKILL.md
+```
 
 Optional settings go in the environment: `LEMMY_INSTANCE`, `YOUTUBE_API_KEY`, `THREADS_ACCESS_TOKEN`, `BLUESKY_HANDLE` + `BLUESKY_APP_PASSWORD`, `MASTODON_INSTANCE`, `MASTODON_ACCESS_TOKEN`.
 
@@ -102,14 +106,14 @@ Ask your agent things like:
 - "Compare how HN, Lemmy and Mastodon #mcp reacted to the new MCP spec."
 - "V2EX 上大家怎麼看 Cursor 漲價？讀最熱的兩串，整理正反意見。"
 
-Search results carry an `id`; pass `"<source>:<id>"` (e.g. `ptt:Soft_Job/M.1766300000.A.1B2`) to `voxpop_thread` to open the full thread. Long threads keep the comments closest to the post first.
+Every search or feed item carries a `ref` (e.g. `ptt:Soft_Job/M.1766300000.A.1B2`, `hn:4321`); pass it to `voxpop_thread` to open the full thread. Sort is `top` or `recent`. `voxpop_digest` includes PTT only when you give it a board. Long threads keep the comments closest to the post first.
 
 Tools: `voxpop_search`, `voxpop_thread`, `voxpop_feed`, `voxpop_digest` (several sources at once), `voxpop_sources`, `voxpop_doctor` (what works from this machine right now).
 
 CLI:
 
 ```bash
-pip install git+https://github.com/livejiaquan/voxpop
+uv tool install git+https://github.com/livejiaquan/voxpop   # or: pipx install git+https://...
 voxpop feed ptt Soft_Job --md
 voxpop search ptt "面試" --board Soft_Job
 voxpop thread "https://news.ycombinator.com/item?id=1" --md

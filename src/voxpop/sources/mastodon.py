@@ -91,9 +91,13 @@ class Mastodon(Source):
 
     def thread(self, ref: str, max_comments: int = 200, **_):
         m = _STATUS_URL.match(ref)
-        if not m:
-            return self.result("thread", Status.ERROR, note=f"not a Mastodon post URL: {ref}")
-        host, sid = m.group(1), m.group(2)
+        bare = re.fullmatch(r"(?:mastodon:)?(\d+)", ref.strip())  # an id from voxpop search on this instance
+        if m:
+            host, sid = m.group(1), m.group(2)
+        elif bare:
+            host, sid = self.instance, bare.group(1)
+        else:
+            return self.result("thread", Status.UNSUPPORTED, note=f"not a Mastodon post URL or id: {ref}")
         resp, bad = self.get("thread", f"https://{host}/api/v1/statuses/{sid}")
         if bad:
             return bad

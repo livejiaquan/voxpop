@@ -95,6 +95,7 @@ class Bluesky(Source):
 
     @staticmethod
     def to_at_uri(ref: str) -> str | None:
+        ref = ref.strip().removeprefix("bluesky:")
         if ref.startswith("at://"):
             return ref
         m = re.search(r"bsky\.app/profile/([^/]+)/post/([\w]+)", ref)
@@ -103,7 +104,7 @@ class Bluesky(Source):
     def thread(self, ref: str, max_comments: int = 200, **_):
         uri = self.to_at_uri(ref)
         if not uri:
-            return self.result("thread", Status.ERROR, note=f"not a Bluesky post: {ref}")
+            return self.result("thread", Status.UNSUPPORTED, note=f"not a Bluesky post: {ref}")
         resp, bad, via = self._call("thread", "app.bsky.feed.getPostThread", {"uri": uri, "depth": 10, "parentHeight": 0})
         if bad:
             return bad

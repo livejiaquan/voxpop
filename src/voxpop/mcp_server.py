@@ -30,32 +30,36 @@ def voxpop_sources() -> list[dict]:
 def voxpop_search(source: str, query: str, limit: int = 10, sort: str = "top", board: str | None = None) -> dict:
     """Search one platform for public posts.
 
-    source: ptt | hn | bluesky | mastodon | youtube | threads | dcard
-    sort: top | recent. board: required for ptt (e.g. 'Gossiping', 'Soft_Job', 'Stock').
-    Mastodon without a token searches #hashtags only.
+    source: hn | lemmy | ptt | v2ex | mastodon (no setup); youtube | threads | bluesky (need the user's key);
+    dcard (experimental, often blocked).
+    sort: top | recent. board: required for ptt (e.g. 'Gossiping', 'Soft_Job', 'Tech_Job', 'Stock').
+    Mastodon without a token searches #hashtags only. Each item has a `ref`: pass it to voxpop_thread.
     """
     return core.search(source, query, limit=limit, sort=sort, board=board).to_dict(max_text=800)
 
 
 @mcp.tool()
 def voxpop_thread(url: str, max_comments: int = 100, source: str | None = None) -> dict:
-    """Read one post and its comments as a reply tree, from a link, or from a search result's id
-    as '<source>:<id>' (e.g. 'ptt:Gossiping/M.1700000000.A.123', 'hn:4321'). Comments are kept
+    """Read one post and its comments as a reply tree. url: a post link, or the `ref` of a search/feed
+    item (e.g. 'ptt:Gossiping/M.1700000000.A.123', 'hn:4321', 'v2ex:1234567'). Comments are kept
     breadth-first, so top-level replies are never crowded out by one long sub-thread."""
     return core.thread(url, source=source, max_comments=max_comments).to_dict(max_text=1500)
 
 
 @mcp.tool()
 def voxpop_feed(source: str, target: str = "", limit: int = 20) -> dict:
-    """Latest posts from a place: ptt board ('Gossiping'), hn feed ('front'|'new'|'ask'|'show'),
-    mastodon '#tag' or '@user@instance', bluesky handle, dcard forum ('talk')."""
+    """Latest posts from a place. target per source: hn 'front'|'new'|'ask'|'show'; lemmy a community
+    ('technology') or '' for everything; ptt a board ('Gossiping'); v2ex 'hot'|'latest' or a node ('python');
+    mastodon '#tag' or '@user@instance'; bluesky a handle; dcard a forum ('talk')."""
     return core.feed(source, target, limit=limit).to_dict(max_text=500)
 
 
 @mcp.tool()
 def voxpop_digest(query: str, sources: list[str] | None = None, per_source: int = 5,
                   ptt_board: str | None = None) -> dict:
-    """Search several platforms at once and get one summary of who could be read and what was found."""
+    """Search several platforms at once and get one summary of who could be read and what was found.
+    By default: every no-setup source plus keyed ones whose key is set. PTT is only included when you
+    give ptt_board (PTT search is per board). Write the query the way people there would write it."""
     return core.digest(query, sources, per_source=per_source, ptt_board=ptt_board)
 
 
