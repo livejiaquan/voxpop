@@ -1,0 +1,14 @@
+name: real questions
+# Installs voxpop the way a new user would (README command) and asks real questions against the live sites.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/real_questions.sh", ".github/workflows/real-questions.yml", "src/**"]
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: bash scripts/real_questions.sh
