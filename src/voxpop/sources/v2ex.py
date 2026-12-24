@@ -11,6 +11,7 @@ _TOPIC = re.compile(r"v2ex\.com/t/(\d+)")
 
 
 class V2EX(Source):
+    audience = "Simplified Chinese, mostly developers in China; tools, jobs, AI, gadgets"
     name = "v2ex"
     label = "V2EX"
     via = "public_api"

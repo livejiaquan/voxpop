@@ -11,6 +11,7 @@ PDS = "https://bsky.social/xrpc"
 
 
 class Bluesky(Source):
+    audience = "English microblogs; journalists, researchers, tech; read threads by link, search needs an app password"
     name = "bluesky"
     label = "Bluesky"
     via = "public_api"

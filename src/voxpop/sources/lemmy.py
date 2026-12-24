@@ -12,6 +12,7 @@ _POST_URL = re.compile(r"^https?://([^/]+)/post/(\d+)")
 
 
 class Lemmy(Source):
+    audience = "English, federated Reddit-like communities; technology, linux, selfhosted, privacy, open source"
     name = "lemmy"
     label = "Lemmy"
     via = "public_api"

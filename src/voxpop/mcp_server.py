@@ -14,7 +14,9 @@ INSTRUCTIONS = (
     "and Dcard "
     "without logging in. Every result has a status. 'blocked', 'login_required', 'rate_limited', "
     "'needs_credentials' and 'error' mean voxpop could not see the content: say so, do not conclude that "
-    "nobody is talking about it. Cite the url of each post you quote."
+    "nobody is talking about it. Cite the url of each post you quote. Pick sources by who posts there "
+    "(voxpop_sources lists each one's audience): HN and Lemmy for English-speaking engineers, V2EX for "
+    "Chinese-speaking developers, PTT (with a board) for Taiwan, and search each in the language its users write."
 )
 
 mcp = _Server("voxpop", instructions=INSTRUCTIONS)

@@ -13,6 +13,7 @@ _FEEDS = {"front": ("search", "front_page"), "new": ("search_by_date", "story"),
 
 
 class HackerNews(Source):
+    audience = "English, software engineers and startup people; strong on dev tools, AI, launches"
     name = "hn"
     label = "Hacker News"
     via = "public_api"

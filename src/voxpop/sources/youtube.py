@@ -10,6 +10,7 @@ _VID = re.compile(r"(?:v=|youtu\.be/|shorts/|embed/|live/)([\w-]{11})")
 
 
 class YouTube(Source):
+    audience = "Video comments on any topic, any language (needs YOUTUBE_API_KEY)"
     name = "youtube"
     label = "YouTube"
     via = "official_api"

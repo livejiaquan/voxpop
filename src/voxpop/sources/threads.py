@@ -13,6 +13,7 @@ HOWTO = ("set THREADS_ACCESS_TOKEN from a Meta developer app with the Threads AP
 
 
 class Threads(Source):
+    audience = "Meta Threads microblogs, strong in Taiwan (needs THREADS_ACCESS_TOKEN)"
     name = "threads"
     label = "Threads"
     via = "official_api"

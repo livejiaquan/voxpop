@@ -26,6 +26,7 @@ class Source:
     experimental: bool = False
     hosts: tuple[str, ...] = ()           # URL hosts that belong to this source
     notes: str = ""
+    audience: str = ""                    # who posts there, so an agent can pick sources
 
     def __init__(self, fetcher: Fetcher | None = None):
         self.fetcher = fetcher or default_fetcher()
@@ -81,6 +82,7 @@ class Source:
         return {
             "name": self.name,
             "label": self.label,
+            "audience": self.audience,
             "via": self.via,
             "can": [k for k, v in vars(self.caps).items() if v],
             "credentials": list(self.env_vars),

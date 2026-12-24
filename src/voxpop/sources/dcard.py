@@ -9,6 +9,7 @@ API = "https://www.dcard.tw/service/api/v2"
 
 
 class Dcard(Source):
+    audience = "Taiwanese students and young adults (experimental, usually blocked by a bot check)"
     name = "dcard"
     label = "Dcard"
     via = "public_api"

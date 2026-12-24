@@ -34,6 +34,7 @@ def _parse_time(s: str) -> str | None:
 
 
 class PTT(Source):
+    audience = "Taiwanese general forum in Traditional Chinese; pick a board: Gossiping (news), Soft_Job/Tech_Job (tech jobs), Stock, MobileComm, car, Lifeismoney"
     name = "ptt"
     label = "PTT"
     via = "public_html"

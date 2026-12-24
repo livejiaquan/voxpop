@@ -11,6 +11,7 @@ _STATUS_URL = re.compile(r"^https?://([^/]+)/@[^/]+/(\d+)")
 
 
 class Mastodon(Source):
+    audience = "Multilingual fediverse microblogs; best searched by #hashtag"
     name = "mastodon"
     label = "Mastodon"
     via = "public_api"
