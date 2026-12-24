@@ -1,6 +1,6 @@
 # Source status
 
-Checked from GitHub Actions at 2026-12-23 12:52 UTC. 🔑 means the source needs your own official API key and was not tested here.
+Checked from GitHub Actions at 2026-12-24 00:50 UTC. 🔑 means the source needs your own official API key and was not tested here.
 
 | Source | Check | Result | Note |
 | --- | --- | --- | --- |
@@ -14,9 +14,9 @@ Checked from GitHub Actions at 2026-12-23 12:52 UTC. 🔑 means the source needs
 | threads | search/feed | 🔑 needs_credentials | needs THREADS_ACCESS_TOKEN |
 | dcard | search/feed | ❌ blocked | bot check page (HTTP 403, matched 'attention required! | cloudflare'); voxpop does not solve or bypass these |
 | hn | thread | ✅ partial | stopped at max_comments=20 |
-| ptt | thread | ✅ partial | 63 comments; returned first 20 |
+| ptt | thread | ✅ partial | 66 comments; returned first 20 |
 | lemmy | thread | ✅ ok |  |
-| v2ex | thread | ✅ partial | 194 replies; returned 20 |
+| v2ex | thread | ✅ partial | 195 replies; returned 20 |
 | bluesky | thread | ✅ partial | stopped at max_comments=20 |
 | lemmy | feed | ✅ ok |  |
 | v2ex | search | ✅ ok |  |
