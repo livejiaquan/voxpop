@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-24 10:23 UTC",
+  "checked_at": "2026-12-25 10:32 UTC",
   "checks": [
     {
       "source": "ptt",
@@ -68,17 +68,16 @@
     {
       "source": "ptt",
       "check": "thread",
-      "status": "partial",
+      "status": "ok",
       "ok": true,
-      "count": 20,
-      "note": "66 comments; returned first 20"
+      "count": 8
     },
     {
       "source": "lemmy",
       "check": "thread",
       "status": "ok",
       "ok": true,
-      "count": 12
+      "count": 1
     },
     {
       "source": "v2ex",
@@ -86,7 +85,7 @@
       "status": "partial",
       "ok": true,
       "count": 20,
-      "note": "127 replies; returned 20"
+      "note": "262 replies; returned 20"
     },
     {
       "source": "bluesky",
@@ -126,7 +125,7 @@
       "cf_ray": true,
       "cf_mitigated": null,
       "title": "看板 Soft_Job 文章列表 - 批踢踢實業坊",
-      "length": 20430,
+      "length": 21228,
       "has_r_ent": true
     },
     "dcard": {
@@ -136,7 +135,7 @@
       "cf_ray": true,
       "cf_mitigated": null,
       "title": "Attention Required! | Cloudflare",
-      "length": 5206,
+      "length": 5207,
       "has_r_ent": false
     }
   }
