@@ -1,6 +1,6 @@
 # Source status
 
-Checked from GitHub Actions at 2026-12-25 10:32 UTC. 🔑 means the source needs your own official API key and was not tested here.
+Checked from GitHub Actions at 2026-12-26 09:58 UTC. 🔑 means the source needs your own official API key and was not tested here.
 
 | Source | Check | Result | Note |
 | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Checked from GitHub Actions at 2026-12-25 10:32 UTC. 🔑 means the source needs
 | hn | thread | ✅ partial | stopped at max_comments=20 |
 | ptt | thread | ✅ ok |  |
 | lemmy | thread | ✅ ok |  |
-| v2ex | thread | ✅ partial | 262 replies; returned 20 |
+| v2ex | thread | ✅ partial | 62 replies; returned 20 |
 | bluesky | thread | ✅ partial | stopped at max_comments=20 |
 | lemmy | feed | ✅ ok |  |
 | v2ex | search | ✅ ok |  |
