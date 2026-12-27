@@ -1,6 +1,6 @@
 # Source status
 
-Checked from GitHub Actions at 2026-12-26 09:58 UTC. 🔑 means the source needs your own official API key and was not tested here.
+Checked from GitHub Actions at 2026-12-27 10:16 UTC. 🔑 means the source needs your own official API key and was not tested here.
 
 | Source | Check | Result | Note |
 | --- | --- | --- | --- |
@@ -15,8 +15,8 @@ Checked from GitHub Actions at 2026-12-26 09:58 UTC. 🔑 means the source needs
 | dcard | search/feed | ❌ blocked | bot check page (HTTP 403, matched 'attention required! | cloudflare'); voxpop does not solve or bypass these |
 | hn | thread | ✅ partial | stopped at max_comments=20 |
 | ptt | thread | ✅ ok |  |
-| lemmy | thread | ✅ ok |  |
-| v2ex | thread | ✅ partial | 62 replies; returned 20 |
+| lemmy | thread | ❌ unsupported | not a Lemmy post: https://feddit.online/c/technology@lemmy.world/p/2229642/japans-word-of-the-year-is-gyurareru-a-term-for-losing-your-job-to-ai |
+| v2ex | thread | ✅ partial | 67 replies; returned 20 |
 | bluesky | thread | ✅ partial | stopped at max_comments=20 |
 | lemmy | feed | ✅ ok |  |
 | v2ex | search | ✅ ok |  |

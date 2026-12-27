@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26 09:58 UTC",
+  "checked_at": "2026-12-27 10:16 UTC",
   "checks": [
     {
       "source": "ptt",
@@ -70,14 +70,15 @@
       "check": "thread",
       "status": "ok",
       "ok": true,
-      "count": 11
+      "count": 15
     },
     {
       "source": "lemmy",
       "check": "thread",
-      "status": "ok",
-      "ok": true,
-      "count": 0
+      "status": "unsupported",
+      "ok": false,
+      "count": 0,
+      "note": "not a Lemmy post: https://feddit.online/c/technology@lemmy.world/p/2229642/japans-word-of-the-year-is-gyurareru-a-term-for-losing-your-job-to-ai"
     },
     {
       "source": "v2ex",
@@ -85,7 +86,7 @@
       "status": "partial",
       "ok": true,
       "count": 20,
-      "note": "62 replies; returned 20"
+      "note": "67 replies; returned 20"
     },
     {
       "source": "bluesky",
@@ -135,7 +136,7 @@
       "cf_ray": true,
       "cf_mitigated": null,
       "title": "Attention Required! | Cloudflare",
-      "length": 5207,
+      "length": 5206,
       "has_r_ent": false
     }
   }
