@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27 10:16 UTC",
+  "checked_at": "2026-12-28 11:29 UTC",
   "checks": [
     {
       "source": "ptt",
@@ -68,17 +68,17 @@
     {
       "source": "ptt",
       "check": "thread",
-      "status": "ok",
+      "status": "partial",
       "ok": true,
-      "count": 15
+      "count": 20,
+      "note": "28 comments; returned first 20"
     },
     {
       "source": "lemmy",
       "check": "thread",
-      "status": "unsupported",
-      "ok": false,
-      "count": 0,
-      "note": "not a Lemmy post: https://feddit.online/c/technology@lemmy.world/p/2229642/japans-word-of-the-year-is-gyurareru-a-term-for-losing-your-job-to-ai"
+      "status": "ok",
+      "ok": true,
+      "count": 1
     },
     {
       "source": "v2ex",
@@ -86,7 +86,7 @@
       "status": "partial",
       "ok": true,
       "count": 20,
-      "note": "67 replies; returned 20"
+      "note": "122 replies; returned 20"
     },
     {
       "source": "bluesky",
@@ -126,7 +126,7 @@
       "cf_ray": true,
       "cf_mitigated": null,
       "title": "看板 Soft_Job 文章列表 - 批踢踢實業坊",
-      "length": 21228,
+      "length": 21256,
       "has_r_ent": true
     },
     "dcard": {
@@ -136,7 +136,7 @@
       "cf_ray": true,
       "cf_mitigated": null,
       "title": "Attention Required! | Cloudflare",
-      "length": 5206,
+      "length": 5209,
       "has_r_ent": false
     }
   }
