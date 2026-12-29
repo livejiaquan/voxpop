@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28 11:29 UTC",
+  "checked_at": "2026-12-29 10:58 UTC",
   "checks": [
     {
       "source": "ptt",
@@ -68,17 +68,18 @@
     {
       "source": "ptt",
       "check": "thread",
-      "status": "partial",
-      "ok": true,
-      "count": 20,
-      "note": "28 comments; returned first 20"
+      "status": "blocked",
+      "ok": false,
+      "count": 0,
+      "note": "bot check page (HTTP 200, matched 'challenge-platform'); voxpop does not solve or bypass these"
     },
     {
       "source": "lemmy",
       "check": "thread",
-      "status": "ok",
-      "ok": true,
-      "count": 1
+      "status": "unsupported",
+      "ok": false,
+      "count": 0,
+      "note": "not a Lemmy post: https://quokk.au/c/onehundredninetysix@lemmy.blahaj.zone/p/1520685/lgbrule"
     },
     {
       "source": "v2ex",
@@ -86,7 +87,7 @@
       "status": "partial",
       "ok": true,
       "count": 20,
-      "note": "122 replies; returned 20"
+      "note": "213 replies; returned 20"
     },
     {
       "source": "bluesky",
@@ -126,7 +127,7 @@
       "cf_ray": true,
       "cf_mitigated": null,
       "title": "看板 Soft_Job 文章列表 - 批踢踢實業坊",
-      "length": 21256,
+      "length": 23625,
       "has_r_ent": true
     },
     "dcard": {
@@ -136,7 +137,7 @@
       "cf_ray": true,
       "cf_mitigated": null,
       "title": "Attention Required! | Cloudflare",
-      "length": 5209,
+      "length": 5207,
       "has_r_ent": false
     }
   }
