@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-29 10:58 UTC",
+  "checked_at": "2026-12-30 10:45 UTC",
   "checks": [
     {
       "source": "ptt",
@@ -79,7 +79,7 @@
       "status": "unsupported",
       "ok": false,
       "count": 0,
-      "note": "not a Lemmy post: https://quokk.au/c/onehundredninetysix@lemmy.blahaj.zone/p/1520685/lgbrule"
+      "note": "not a Lemmy post: https://quokk.au/c/world/p/1525438/meta-ai-chief-calls-humans-retards-says-ai-will-hollow-out-economy"
     },
     {
       "source": "v2ex",
@@ -87,7 +87,7 @@
       "status": "partial",
       "ok": true,
       "count": 20,
-      "note": "213 replies; returned 20"
+      "note": "194 replies; returned 20"
     },
     {
       "source": "bluesky",
@@ -127,7 +127,7 @@
       "cf_ray": true,
       "cf_mitigated": null,
       "title": "看板 Soft_Job 文章列表 - 批踢踢實業坊",
-      "length": 23625,
+      "length": 7422,
       "has_r_ent": true
     },
     "dcard": {
