@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30 10:45 UTC",
+  "checked_at": "2026-12-31 10:55 UTC",
   "checks": [
     {
       "source": "ptt",
@@ -68,18 +68,16 @@
     {
       "source": "ptt",
       "check": "thread",
-      "status": "blocked",
-      "ok": false,
-      "count": 0,
-      "note": "bot check page (HTTP 200, matched 'challenge-platform'); voxpop does not solve or bypass these"
+      "status": "ok",
+      "ok": true,
+      "count": 9
     },
     {
       "source": "lemmy",
       "check": "thread",
-      "status": "unsupported",
-      "ok": false,
-      "count": 0,
-      "note": "not a Lemmy post: https://quokk.au/c/world/p/1525438/meta-ai-chief-calls-humans-retards-says-ai-will-hollow-out-economy"
+      "status": "ok",
+      "ok": true,
+      "count": 6
     },
     {
       "source": "v2ex",
@@ -87,7 +85,7 @@
       "status": "partial",
       "ok": true,
       "count": 20,
-      "note": "194 replies; returned 20"
+      "note": "190 replies; returned 20"
     },
     {
       "source": "bluesky",
@@ -127,7 +125,7 @@
       "cf_ray": true,
       "cf_mitigated": null,
       "title": "看板 Soft_Job 文章列表 - 批踢踢實業坊",
-      "length": 7422,
+      "length": 8234,
       "has_r_ent": true
     },
     "dcard": {
@@ -137,7 +135,7 @@
       "cf_ray": true,
       "cf_mitigated": null,
       "title": "Attention Required! | Cloudflare",
-      "length": 5207,
+      "length": 5205,
       "has_r_ent": false
     }
   }
